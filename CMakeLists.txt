@@ -1,0 +1,110 @@
+cmake_minimum_required(VERSION 3.21)
+
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE STRING "")
+endif()
+if(NOT DEFINED VCPKG_TARGET_TRIPLET)
+    set(VCPKG_TARGET_TRIPLET "x64-windows-static" CACHE STRING "")
+endif()
+
+project(SequencePlayer VERSION 1.7.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Static CRT: single self-contained exe, no DLL loading at startup.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+find_package(OpenEXR CONFIG REQUIRED)
+find_package(OpenColorIO CONFIG REQUIRED)
+find_package(imgui CONFIG REQUIRED)
+find_package(TIFF REQUIRED)
+find_package(GLEW REQUIRED)
+find_path(STB_INCLUDE_DIRS "stb_image.h" REQUIRED)
+
+configure_file(src/Version.h.in ${CMAKE_BINARY_DIR}/generated/Version.h @ONLY)
+
+add_executable(SequencePlayer WIN32
+    src/main.cpp
+    src/App.cpp
+    src/App.h
+    src/AboutUI.cpp
+    src/Annotations.cpp
+    src/Annotations.h
+    src/BatchUI.cpp
+    src/BurnIn.cpp
+    src/BurnIn.h
+    src/CompareUI.cpp
+    src/DirWatcher.cpp
+    src/DirWatcher.h
+    src/InfoUI.cpp
+    src/Metadata.cpp
+    src/Metadata.h
+    src/QcUI.cpp
+    src/SequenceUI.cpp
+    src/UI.cpp
+    src/ColorAgx.cpp
+    src/CryptoUI.cpp
+    src/Denoise.cpp
+    src/Denoise.h
+    src/DenoiseOptix.cpp
+    src/ColorManager.cpp
+    src/ColorManager.h
+    src/Export.cpp
+    src/Export.h
+    src/ExportUI.cpp
+    src/ExrLayers.cpp
+    src/ExrLayers.h
+    src/FilterUI.cpp
+    src/FrameCache.cpp
+    src/FrameCache.h
+    src/FrameUI.cpp
+    src/GLViewer.cpp
+    src/GLViewer.h
+    src/I18n.cpp
+    src/I18n.h
+    src/Image.h
+    src/ImageIO.cpp
+    src/ImageIO.h
+    src/Platform.cpp
+    src/Platform.h
+    src/Sequence.cpp
+    src/Sequence.h
+    src/Settings.cpp
+    src/Settings.h
+    src/StackUI.cpp
+    src/StudioUI.cpp
+    src/TextureUploader.cpp
+    src/TextureUploader.h
+    src/UpdateCheck.cpp
+    src/UpdateCheck.h
+    src/UpdateUI.cpp
+    res/app.rc
+    res/app.manifest
+)
+
+set_target_properties(SequencePlayer PROPERTIES OUTPUT_NAME "LumenSequence")
+target_include_directories(SequencePlayer PRIVATE src ${CMAKE_BINARY_DIR}/generated ${STB_INCLUDE_DIRS})
+target_compile_definitions(SequencePlayer PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+target_compile_options(SequencePlayer PRIVATE /utf-8 /W3 /MP $<$<CONFIG:Release>:/O2 /GL>)
+target_link_options(SequencePlayer PRIVATE $<$<CONFIG:Release>:/LTCG /OPT:REF /OPT:ICF>)
+# Loaded on first use only, never at startup: download verification and the OptiX driver lookup.
+target_link_options(SequencePlayer PRIVATE /DELAYLOAD:bcrypt.dll /DELAYLOAD:cfgmgr32.dll)
+
+# OptiX denoiser: NVIDIA's SDK headers are fetched by tools/get_optix.ps1 (not redistributable, not
+# in git). OptiX itself is part of the NVIDIA driver. Without the headers the engine is unavailable.
+set(OPTIX_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/third_party/optix/include")
+if(EXISTS "${OPTIX_INCLUDE_DIR}/optix_stubs.h")
+    # NVIDIA Optical Flow SDK headers (BSD 3-clause, in git): motion estimation for the temporal mode.
+    target_include_directories(SequencePlayer PRIVATE ${OPTIX_INCLUDE_DIR} third_party/cuda_shim third_party/nvof)
+    target_compile_definitions(SequencePlayer PRIVATE SP_HAVE_OPTIX)
+else()
+    message(WARNING "OptiX headers not found (run tools/get_optix.ps1): building without the OptiX denoiser")
+endif()
+target_link_libraries(SequencePlayer PRIVATE
+    OpenEXR::OpenEXR
+    OpenColorIO::OpenColorIO
+    imgui::imgui
+    TIFF::TIFF
+    GLEW::GLEW
+    opengl32 dwmapi shlwapi shell32 ole32 uuid comctl32 delayimp
+)

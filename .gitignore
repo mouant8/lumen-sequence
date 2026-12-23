@@ -1,0 +1,10 @@
+build/
+dist/
+.vs/
+.env
+*.user
+press/
+third_party/ffmpeg/ffmpeg.exe
+third_party/optix/
+**/*.annotations.json
+**/.lumen_*_annotations.json

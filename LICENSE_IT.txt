@@ -1,0 +1,42 @@
+LAYERBASE SEQUENCE PLAYER - LICENZA MIT
+
+Layerbase Sequence Player è software libero e open source, distribuito con la
+licenza MIT. Il testo vincolante è quello originale in inglese riportato sotto;
+questa è una sintesi informativa:
+
+- puoi usare il programma gratuitamente, anche per lavori commerciali;
+- puoi copiarlo, modificarlo, unirlo ad altri programmi, pubblicarlo,
+  distribuirlo e venderlo;
+- devi includere l'avviso di copyright e il testo della licenza in tutte le
+  copie o parti sostanziali del software;
+- il software è fornito "così com'è", senza garanzie; gli autori non sono
+  responsabili per danni derivanti dal suo uso.
+
+I componenti di terze parti (OpenColorIO, OpenEXR, FFmpeg, ...) hanno le
+proprie licenze, elencate in THIRD_PARTY_NOTICES.txt e FFMPEG_README.txt.
+
+Codice sorgente: https://github.com/polloviz/Layerbase-Sequence-Player
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Layerbase Luxury Vision
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,64 @@
+{
+  "id": "lumen-sequence",
+  "name": "Lumen Sequence",
+  "version": "1.0.0",
+  "description": "High-performance Windows Image Sequence Player & Review Tool (C++20 / OpenGL / Dear ImGui / OpenEXR / OpenColorIO / FFmpeg) with Dual-Mode UI (Clean / Studio), A/B Split Wipe, Non-Destructive Frame Annotations, and One-Click Video Export Presets.",
+  "category": "creative",
+  "platforms": [
+    "windows"
+  ],
+  "stack": [
+    "C++20",
+    "CMake",
+    "vcpkg (x64-windows-static)",
+    "OpenGL 4.1 + GLEW",
+    "Dear ImGui",
+    "OpenEXR + OpenColorIO",
+    "FFmpeg + NVIDIA OptiX"
+  ],
+  "prerequisites": [
+    "windows-x64",
+    "vs-cpp-build-tools-2022",
+    "cmake",
+    "git",
+    "internet-for-first-setup"
+  ],
+  "entryPoints": {
+    "setupScript": "setup.ps1",
+    "binary": "build/Release/LumenSequence.exe",
+    "installer": "dist/LumenSequence-1.7.0-Setup.exe",
+    "portableZip": "dist/LumenSequence-1.7.0-Portable.zip",
+    "buildScript": "build.ps1",
+    "docs": "README.md"
+  },
+  "secrets": [],
+  "localOnlyFiles": [
+    ".env",
+    "build",
+    "dist",
+    ".vs",
+    "*.user",
+    "third_party/ffmpeg/ffmpeg.exe",
+    "third_party/optix",
+    "**/*.annotations.json",
+    "**/.lumen_*_annotations.json"
+  ],
+  "installation": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1",
+    "verificationCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1 -VerifyOnly",
+    "buildSystem": "CMake + Visual Studio MSVC (x64) + vcpkg",
+    "vcpkgTriplet": "x64-windows-static",
+    "vcpkgPackages": [
+      "imgui[win32-binding,opengl3-binding]",
+      "openexr",
+      "opencolorio",
+      "tiff",
+      "glew",
+      "stb"
+    ],
+    "settingsDirectory": "%APPDATA%/LumenSequence",
+    "gitRequired": true,
+    "approximateDependenciesGB": 2.5
+  },
+  "teamShareable": true
+}
